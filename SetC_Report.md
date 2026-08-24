@@ -13,7 +13,7 @@ Open-Book Practical Examination Report — AY 2026–27
 - **Batch**: `D2`
 - **GitHub Repository**: `https://github.com/krish22patel/itue301-exam-d25ce166-d2`
 - **PDF Report File Name**: `d25ce166_SetC_Report.pdf`
-- **Final Commit SHA**: `ae4c16d9d5061c6acd31ec46248e8c86231b0e36`
+- **Final Commit SHA**: `e587a4e1d5b9f03cc098c592d1a1fcd2d973821f`
 
 ---
 
