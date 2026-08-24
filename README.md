@@ -4,11 +4,19 @@ Open-Book Practical Examination - Set C | CSPIT, CHARUSAT
 
 ---
 
+## 📌 Submission Details
+- **Student ID / Roll No**: `d25ce166`
+- **Batch**: `D2`
+- **Repository Name**: `itue301-exam-d25ce166-d2`
+- **GitHub URL**: `https://github.com/krish22patel/itue301-exam-d25ce166-d2`
+
+---
+
 ## 📌 Project Overview
 TechSolutions Pvt Ltd Employee Leave Management System is a full-stack web application built to streamline leave applications, manager/HR approvals, and balance tracking.
 
 ### Tech Stack
-- **Frontend**: React.js (Vite), React Router v6, Context API, Lucide Icons, Vanilla CSS
+- **Frontend**: React.js (Vite), React Router v6, Context API, Lucide Icons, Vanilla CSS (Dark & Light Mode)
 - **Backend**: Express.js, Node.js, Mongoose, JWT Authentication, CORS
 - **Database**: MongoDB with Mongoose Schemas & Schema-level Validation
 
@@ -16,7 +24,7 @@ TechSolutions Pvt Ltd Employee Leave Management System is a full-stack web appli
 
 ## 🚀 Folder Structure
 ```
-itue301-exam-[roll-number]-[batch]/
+itue301-exam-d25ce166-d2/
 ├── backend/
 │   ├── config/
 │   │   └── db.js
@@ -49,7 +57,8 @@ itue301-exam-[roll-number]-[batch]/
 │   │   │   ├── Navbar.jsx
 │   │   │   └── ProtectedRoute.jsx
 │   │   ├── context/
-│   │   │   └── AuthContext.jsx
+│   │   │   ├── AuthContext.jsx
+│   │   │   └── ThemeContext.jsx
 │   │   ├── pages/
 │   │   │   ├── ApplyLeavePage.jsx
 │   │   │   ├── HRPanel.jsx
@@ -62,7 +71,8 @@ itue301-exam-[roll-number]-[batch]/
 │   ├── package.json
 │   └── vite.config.js
 ├── .env.example
-└── README.md
+├── README.md
+└── SetC_Report.md
 ```
 
 ---
@@ -87,7 +97,7 @@ cd backend
 npm install
 npm start
 ```
-> The backend server will connect to MongoDB, automatically seed default LeaveTypes (`Casual`, `Sick`, `Earned`, `CompOff`) and test user accounts, and run on **http://localhost:5000**.
+> The backend server connects to MongoDB, seeds default LeaveTypes (`Casual`, `Sick`, `Earned`, `CompOff`) and test user accounts, running on **http://localhost:5000**.
 
 ### 2. Frontend Application Setup
 ```bash
@@ -95,7 +105,7 @@ cd frontend
 npm install
 npm run dev
 ```
-> The frontend application will start on **http://localhost:3000** with proxy configured to route API calls to `http://localhost:5000`.
+> The frontend application starts on **http://localhost:3000** with proxy configured to `http://localhost:5000`.
 
 ---
 
@@ -118,13 +128,3 @@ npm run dev
 | `GET` | `/api/v1/leaves/my` | Return employee's leave requests (`.populate`) | Protected (`authGuard`) |
 | `PATCH` | `/api/v1/leaves/:id/status` | Approve or reject leave request | Protected (`authGuard`) |
 | `GET` | `/api/v1/leaves/all` | Return all leave requests | Protected (`authGuard` + HR) |
-
----
-
-## 📝 Features & Mandatory Requirements Checklist
-
-- [x] **Task 1: React Component Architecture**: `LoginPage`, `ApplyLeavePage`, `MyLeavesPage`, and reusable `LeaveRequestCard` with status pill badge colors (`#FFC107`, `#28A745`, `#DC3545`, `#6C757D`).
-- [x] **Task 2: React Routing & State Management**: Client-side routing with protected routes, `AuthContext` state, dynamic date/day computation in `ApplyLeavePage`, and lazy-loaded `HRPanel` (`React.lazy` + `Suspense`).
-- [x] **Task 3: Express REST API & Middleware**: Global `requestLogger`, JWT `authGuard` middleware, status validation on `PATCH`, and structured JSON `errorHandler`.
-- [x] **Task 4: REST API Consumption in React**: Mounted `useEffect()` fetch in `MyLeavesPage`, three UI states (`loading`, `error`, `leaves`), and client-side status filtering without re-fetching.
-- [x] **Task 5: MongoDB & Mongoose Schema Validation**: `Employee`, `LeaveType`, `LeaveRequest` Mongoose schemas with validations, balance checking (`days <= leaveBalance`), and `.populate('leaveTypeId', 'name maxDaysPerYear')`.

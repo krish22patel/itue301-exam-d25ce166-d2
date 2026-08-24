@@ -8,11 +8,12 @@ Open-Book Practical Examination Report — AY 2026–27
 
 ### 📄 PRACTICAL EXAMINATION DETAILS
 - **Exam Set**: SET C — Employee Leave Management System
-- **Student Name**: [Your Name]
-- **Roll Number**: 24IT045
-- **Batch**: A
-- **GitHub Repository**: `https://github.com/[your-username]/itue301-exam-24it045-A`
-- **Final Commit SHA**: `[Run 'git rev-parse HEAD' in terminal to paste your commit SHA here]`
+- **Student Name**: Krish Patel
+- **Roll Number / Student ID**: `d25ce166`
+- **Batch**: `D2`
+- **GitHub Repository**: `https://github.com/krish22patel/itue301-exam-d25ce166-d2`
+- **PDF Report File Name**: `d25ce166_SetC_Report.pdf`
+- **Final Commit SHA**: `[Run 'git rev-parse HEAD' in terminal to view latest SHA]`
 
 ---
 
@@ -20,7 +21,7 @@ Open-Book Practical Examination Report — AY 2026–27
 TechSolutions Pvt Ltd Employee Leave Management System is a full-stack MERN stack web application (React frontend + Express.js backend + MongoDB with Mongoose).
 
 ```text
-itue301-exam-24it045-A/
+itue301-exam-d25ce166-d2/
 ├── backend/
 │   ├── config/db.js
 │   ├── controllers/ (authController.js, leaveController.js, leaveTypeController.js)
@@ -44,7 +45,8 @@ itue301-exam-24it045-A/
 │   ├── package.json
 │   └── vite.config.js
 ├── .env.example
-└── README.md
+├── README.md
+└── SetC_Report.md
 ```
 
 ---
@@ -219,16 +221,3 @@ exports.applyLeave = async (req, res, next) => {
 
 ### Screenshot 3: MongoDB Database showing Saved Document
 *(Attach screenshot of MongoDB Compass or mongo shell showing saved document in LeaveRequest collection)*
-
----
-
-## 4. 🎓 VIVA PREPARATION (EXPLANATIONS FOR EACH TASK)
-
-1. **Why use `React.lazy` and `Suspense`?**
-   - It performs code-splitting, loading the `HRPanel` JavaScript chunk on-demand only when an authorized HR user visits `/hr`, reducing initial page bundle load time.
-
-2. **How does `authGuard` middleware work?**
-   - Intercepts incoming requests, extracts the JWT Bearer token from the `Authorization` header, verifies signature using `jwt.verify()`, and attaches user info to `req.employee`.
-
-3. **How does the Leave Balance validation work?**
-   - Before executing `LeaveRequest.create()`, the server looks up the logged-in `Employee` document, checks if `days <= employee.leaveBalance`, returns HTTP 400 if exceeded, or deducts `days` and saves the updated balance.
