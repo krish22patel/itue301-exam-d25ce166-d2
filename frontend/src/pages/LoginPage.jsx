@@ -41,7 +41,7 @@ const LoginPage = () => {
     }
   };
 
-  const fillDemoAccount = (demoEmail, demoRole) => {
+  const fillDemoAccount = (demoEmail) => {
     setEmail(demoEmail);
     setPassword('password123');
   };
@@ -59,7 +59,7 @@ const LoginPage = () => {
               background: 'linear-gradient(135deg, #6366f1 0%, #a855f7 100%)',
               display: 'inline-flex',
               alignItems: 'center',
-              justifyContent: 'center',
+              justify.content: 'center',
               marginBottom: '1.25rem',
               color: 'white',
               boxShadow: '0 10px 30px rgba(99, 102, 241, 0.4)',
@@ -87,7 +87,7 @@ const LoginPage = () => {
               <input
                 type="email"
                 className="form-input"
-                placeholder="name@techsolutions.com"
+                placeholder="alok@techsolutions.com or krish@techsolutions.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -132,26 +132,26 @@ const LoginPage = () => {
 
         {/* Demo Switcher Quick Buttons */}
         <div className="demo-accounts">
-          <p className="demo-title">Practical Exam Demo Credentials</p>
+          <p className="demo-title">Quick Demo Login (Practical Exam)</p>
           <div className="demo-btn-group">
             <button
               type="button"
               className="btn btn-secondary"
               style={{ fontSize: '0.82rem', padding: '0.5rem 0.85rem' }}
-              onClick={() => fillDemoAccount('john@techsolutions.com', 'Employee')}
+              onClick={() => fillDemoAccount('alok@techsolutions.com')}
             >
               <UserCheck size={16} style={{ color: '#818cf8' }} />
-              Employee Demo
+              Fill Employee (Alok)
             </button>
 
             <button
               type="button"
               className="btn btn-secondary"
               style={{ fontSize: '0.82rem', padding: '0.5rem 0.85rem' }}
-              onClick={() => fillDemoAccount('hr@techsolutions.com', 'HR')}
+              onClick={() => fillDemoAccount('krish@techsolutions.com')}
             >
               <ShieldCheck size={16} style={{ color: '#ec4899' }} />
-              HR Lead Demo
+              Fill HR (Krish Patel)
             </button>
           </div>
         </div>

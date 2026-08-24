@@ -5,6 +5,7 @@ Open-Book Practical Examination - Set C | CSPIT, CHARUSAT
 ---
 
 ## 📌 Submission Details
+- **Student Name**: `Krish Patel`
 - **Student ID / Roll No**: `d25ce166`
 - **Batch**: `D2`
 - **Repository Name**: `itue301-exam-d25ce166-d2`
@@ -111,10 +112,10 @@ npm run dev
 
 ## 🔑 Demo Login Accounts
 
-| Role | Email | Password | Features |
-| :--- | :--- | :--- | :--- |
-| **Employee** | `john@techsolutions.com` | `password123` | Apply Leave, View My Leaves, Status Filter |
-| **HR Lead** | `hr@techsolutions.com` | `password123` | Access HR Panel (Lazy Loaded), Approve/Reject Requests |
+| Role | Name | Email | Password | Features |
+| :--- | :--- | :--- | :--- | :--- |
+| **Employee** | `Alok` | `alok@techsolutions.com` | `password123` | Apply Leave, View My Leaves, Status Filter |
+| **HR Lead** | `Krish Patel` | `krish@techsolutions.com` | `password123` | Access HR Panel (Lazy Loaded), Approve/Reject Requests |
 
 ---
 

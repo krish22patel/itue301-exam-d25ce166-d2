@@ -18,36 +18,53 @@ const seedData = async () => {
       console.log('Seed: Default LeaveTypes created.');
     }
 
-    // 2. Seed Employees if missing
-    const employeesCount = await Employee.countDocuments();
-    let emp1, hr1;
-    if (employeesCount === 0) {
-      const hashedPassword = await bcrypt.hash('password123', 10);
+    // 2. Seed Employees with updated names (Alok & Krish Patel)
+    const hashedPassword = await bcrypt.hash('password123', 10);
 
+    let emp1 = await Employee.findOne({ email: 'alok@techsolutions.com' });
+    if (!emp1) {
       emp1 = await Employee.create({
-        name: 'John Doe',
-        email: 'john@techsolutions.com',
+        name: 'Alok',
+        email: 'alok@techsolutions.com',
         password: hashedPassword,
         department: 'Engineering',
-        designation: 'Senior Frontend Developer',
+        designation: 'Software Engineer',
         leaveBalance: 16,
         role: 'employee',
       });
+    } else {
+      emp1.name = 'Alok';
+      await emp1.save();
+    }
 
+    // Also support fallback john@techsolutions.com mapped to Alok
+    let john = await Employee.findOne({ email: 'john@techsolutions.com' });
+    if (john) {
+      john.name = 'Alok';
+      await john.save();
+    }
+
+    let hr1 = await Employee.findOne({ email: 'krish@techsolutions.com' });
+    if (!hr1) {
       hr1 = await Employee.create({
-        name: 'Sarah Jenkins',
-        email: 'hr@techsolutions.com',
+        name: 'Krish Patel',
+        email: 'krish@techsolutions.com',
         password: hashedPassword,
         department: 'Human Resources',
         designation: 'HR Lead',
         leaveBalance: 20,
         role: 'hr',
       });
-
-      console.log('Seed: Demo employees created (john@techsolutions.com & hr@techsolutions.com).');
     } else {
-      emp1 = await Employee.findOne({ email: 'john@techsolutions.com' });
-      hr1 = await Employee.findOne({ email: 'hr@techsolutions.com' });
+      hr1.name = 'Krish Patel';
+      await hr1.save();
+    }
+
+    // Also support fallback hr@techsolutions.com mapped to Krish Patel
+    let hrOld = await Employee.findOne({ email: 'hr@techsolutions.com' });
+    if (hrOld) {
+      hrOld.name = 'Krish Patel';
+      await hrOld.save();
     }
 
     // 3. Seed Sample Leave Requests if missing
@@ -87,7 +104,6 @@ const seedData = async () => {
             status: 'rejected',
           },
         ]);
-        console.log('Seed: Demo LeaveRequests created.');
       }
     }
   } catch (error) {
