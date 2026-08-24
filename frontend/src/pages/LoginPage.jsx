@@ -59,7 +59,7 @@ const LoginPage = () => {
               background: 'linear-gradient(135deg, #6366f1 0%, #a855f7 100%)',
               display: 'inline-flex',
               alignItems: 'center',
-              justify.content: 'center',
+              justifyContent: 'center',
               marginBottom: '1.25rem',
               color: 'white',
               boxShadow: '0 10px 30px rgba(99, 102, 241, 0.4)',
