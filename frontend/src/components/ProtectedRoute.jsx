@@ -1,10 +1,10 @@
 import { Navigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext.jsx';
+import { homeFor, useAuth } from '../context/AuthContext.jsx';
 
 // Wraps a route element.
 // - No token: back to the login page.
 // - Optional `role` prop: a logged-in user with a different role is sent to
-//   /my-parcels, and the wrapped page is never rendered (so a lazy page's
+//   their own home, and the wrapped page is never rendered (so a lazy page's
 //   chunk is not even downloaded).
 export default function ProtectedRoute({ children, role }) {
   const { token, role: userRole } = useAuth();
@@ -13,7 +13,7 @@ export default function ProtectedRoute({ children, role }) {
     return <Navigate to="/" replace />;
   }
   if (role && userRole !== role) {
-    return <Navigate to="/my-parcels" replace />;
+    return <Navigate to={homeFor(userRole)} replace />;
   }
   return children;
 }

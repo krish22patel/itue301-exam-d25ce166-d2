@@ -105,6 +105,8 @@ Base URL: `/api/v1`. Protected routes need the header `Authorization: Bearer <to
 | PATCH | `/parcels/:id/cancel` | Owner only | Cancel own parcel while it is still `booked` |
 | PATCH | `/parcels/:id/status` | Agent | Move a parcel to the next status; body `{ "status": "in-transit" }` |
 | GET | `/health` | Public | Connection check: 200 when the API is connected to MongoDB, 503 otherwise |
+| GET | `/auth/customers` | Admin | List every account (no password hash) |
+| GET | `/parcels` | Admin | List every parcel |
 
 Every error has the same shape, with no stack trace:
 

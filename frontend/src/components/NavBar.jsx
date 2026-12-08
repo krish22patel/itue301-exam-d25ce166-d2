@@ -25,8 +25,11 @@ export default function NavBar() {
           <span className="brand-mark">
             <Icon name="truck" size={22} />
           </span>
-          <span>
-            Swift<span className="brand-accent">Parcel</span>
+          <span className="brand-name">
+            <span className="brand-word">
+              Swift<span className="brand-accent">Parcel</span>
+            </span>
+            <span className="brand-tag">Regional courier house</span>
           </span>
         </Link>
 
@@ -37,7 +40,7 @@ export default function NavBar() {
             </Link>
           )}
 
-          {token && role !== 'agent' && (
+          {token && role === 'customer' && (
             <>
               <Link to="/book" className={linkClass('/book')}>
                 Book Parcel
@@ -46,6 +49,12 @@ export default function NavBar() {
                 My Parcels
               </Link>
             </>
+          )}
+
+          {role === 'admin' && (
+            <Link to="/admin" className={linkClass('/admin')}>
+              Admin
+            </Link>
           )}
 
           {role === 'agent' && (

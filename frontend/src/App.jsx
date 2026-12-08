@@ -11,6 +11,7 @@ import MyParcelsPage from './pages/MyParcelsPage.jsx';
 // Not part of the main bundle: Vite puts AgentPanel in its own chunk, which
 // the browser requests only when this component is first rendered.
 const AgentPanel = lazy(() => import('./pages/AgentPanel.jsx'));
+const AdminPage = lazy(() => import('./pages/AdminPage.jsx'));
 
 export default function App() {
   return (
@@ -43,6 +44,16 @@ export default function App() {
               <ProtectedRoute role="agent">
                 <Suspense fallback={<p className="loading">Loading agent tools…</p>}>
                   <AgentPanel />
+                </Suspense>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute role="admin">
+                <Suspense fallback={<p className="loading">Loading admin tools…</p>}>
+                  <AdminPage />
                 </Suspense>
               </ProtectedRoute>
             }

@@ -55,6 +55,16 @@ const createParcel = asyncHandler(async (req, res, next) => {
   res.status(201).json({ success: true, message: 'Parcel booked', data: parcel });
 });
 
+// GET /api/v1/parcels  (admin) - every parcel, not only the caller's own.
+const listAllParcels = asyncHandler(async (req, res) => {
+  const parcels = await Parcel.find()
+    .sort({ createdAt: -1 })
+    .populate('customerId', 'name email')
+    .populate('originHubId', 'name city');
+
+  res.status(200).json({ success: true, count: parcels.length, data: parcels });
+});
+
 // GET /api/v1/parcels/my  (customer)
 const getMyParcels = asyncHandler(async (req, res) => {
   const parcels = await Parcel.find({ customerId: req.user.id })
@@ -113,4 +123,4 @@ const updateParcelStatus = asyncHandler(async (req, res, next) => {
   res.status(200).json({ success: true, message: `Parcel is now ${status}`, data: parcel });
 });
 
-module.exports = { createParcel, getMyParcels, cancelParcel, updateParcelStatus };
+module.exports = { createParcel, listAllParcels, getMyParcels, cancelParcel, updateParcelStatus };

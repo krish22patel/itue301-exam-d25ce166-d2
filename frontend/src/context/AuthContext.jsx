@@ -2,6 +2,14 @@ import { createContext, useCallback, useContext, useState } from 'react';
 
 const AuthContext = createContext(null);
 
+// Each role has its own home. An admin must not land on My Parcels:
+// that endpoint only allows customers, so the page would show an error.
+export function homeFor(role) {
+  if (role === 'agent') return '/agent';
+  if (role === 'admin') return '/admin';
+  return '/my-parcels';
+}
+
 const STORAGE_KEY = 'swiftparcel-auth';
 const LOGGED_OUT = { customer: null, token: null, role: null };
 

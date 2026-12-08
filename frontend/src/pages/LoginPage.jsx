@@ -3,7 +3,7 @@ import { Navigate, useNavigate } from 'react-router-dom';
 
 import { apiRequest } from '../api.js';
 import Icon from '../components/Icon.jsx';
-import { useAuth } from '../context/AuthContext.jsx';
+import { homeFor, useAuth } from '../context/AuthContext.jsx';
 
 // Selling points shown beside the form. All of them describe real features.
 const FEATURES = [
@@ -28,11 +28,6 @@ const FEATURES = [
     text: 'Passwords are hashed and every request is authenticated with a signed token.',
   },
 ];
-
-// Where a user lands after logging in.
-function homeFor(role) {
-  return role === 'agent' ? '/agent' : '/my-parcels';
-}
 
 export default function LoginPage() {
   const { token, role, login } = useAuth();

@@ -39,6 +39,13 @@ const register = asyncHandler(async (req, res, next) => {
   });
 });
 
+// GET /api/v1/auth/customers  (admin)
+// password is select:false, so the hash is not included.
+const listCustomers = asyncHandler(async (req, res) => {
+  const customers = await Customer.find().select('name email phone role createdAt').sort({ createdAt: -1 });
+  res.status(200).json({ success: true, count: customers.length, data: customers });
+});
+
 // POST /api/v1/auth/login
 const login = asyncHandler(async (req, res, next) => {
   const { email, password } = req.body || {};
@@ -68,4 +75,4 @@ const login = asyncHandler(async (req, res, next) => {
   });
 });
 
-module.exports = { register, login };
+module.exports = { register, login, listCustomers };
