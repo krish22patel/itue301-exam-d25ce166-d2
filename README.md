@@ -19,17 +19,26 @@ backend/
   models/              Customer, Hub, Parcel schemas
   middleware/          requestLogger, authGuard, authorize, validateParcel, notFound, errorHandler
   controllers/         auth, hub and parcel logic
-  routes/              /auth, /hubs, /parcels routers
+  routes/              /health, /auth, /hubs, /parcels routers
   events/parcelEvents.js              shared EventEmitter instance
   listeners/notificationListener.js   simulated 2-second SMS
   utils/               charge rule, cache instance, httpError, asyncHandler
   seed.js              3 hubs + 1 agent account
 frontend/
   src/pages/           LoginPage, BookParcelPage, MyParcelsPage, AgentPanel (lazy-loaded)
-  src/components/      ParcelCard, NavBar, ProtectedRoute
+  src/components/      ParcelCard, NavBar, ProtectedRoute, Footer (live API status), Icon (inline SVGs)
   src/context/         AuthContext
   src/api.js           fetch wrapper (base URL from VITE_API_URL)
+  src/index.css        site theme (navy + orange), responsive down to phone width
 ```
+
+## Features
+
+- **Customers:** register and log in, book a parcel with a live charge breakdown, see every parcel
+  as a card with a four-step delivery tracker, filter by status, cancel a parcel that is still booked.
+- **Delivery agents:** a lazy-loaded panel to move parcels to their next status and open or close hubs.
+- **Platform:** JWT authentication with role checks, schema validation, a cached hub list, background
+  notifications, and a footer indicator that shows whether the API and database are reachable.
 
 ## Setup and run
 
@@ -95,6 +104,7 @@ Base URL: `/api/v1`. Protected routes need the header `Authorization: Bearer <to
 | GET | `/parcels/my` | Customer | The logged-in customer's parcels, newest first |
 | PATCH | `/parcels/:id/cancel` | Owner only | Cancel own parcel while it is still `booked` |
 | PATCH | `/parcels/:id/status` | Agent | Move a parcel to the next status; body `{ "status": "in-transit" }` |
+| GET | `/health` | Public | Connection check: 200 when the API is connected to MongoDB, 503 otherwise |
 
 Every error has the same shape, with no stack trace:
 
@@ -132,11 +142,11 @@ Output of `npm run build` (Vite 8), with `AgentPanel` imported normally and then
 
 | Build | Main JS bundle | Gzip | Separate chunks |
 | --- | --- | --- | --- |
-| Before lazy loading (static `import`) | `index-Ce_BTafG.js` - 270.42 kB | 85.36 kB | none |
-| After lazy loading (`React.lazy` + `Suspense`) | `index-Bh8JgW8u.js` - 270.21 kB | 85.68 kB | `AgentPanel-CF-GV9u5.js` - 2.38 kB (gzip 1.05 kB) |
+| Before lazy loading (static `import`) | `index-Dm0dJRmh.js` - 278.01 kB | 87.55 kB | none |
+| After lazy loading (`React.lazy` + `Suspense`) | `index-qv_7G11e.js` - 277.21 kB | 87.81 kB | `AgentPanel-DD_0Tq7b.js` - 2.73 kB (gzip 1.15 kB) |
 
 `AgentPanel` now lives in its own chunk, which is requested only when an agent opens `/agent`;
-customers never download it. The main bundle shrinks by only 0.21 kB because the panel is a small
+customers never download it. The main bundle shrinks by only 0.80 kB because the panel is a small
 page (React and React Router make up almost all of the bundle), and the gzip size is marginally
 larger because the main bundle now also contains the small loader for dynamic imports. The saving
 grows with the size of whatever is lazy-loaded.
