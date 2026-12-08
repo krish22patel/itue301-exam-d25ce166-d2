@@ -1,0 +1,10 @@
+node_modules/
+dist/
+
+# Real environment files are never committed; the .env.example files are.
+.env
+.env.local
+.env.*.local
+
+*.log
+.DS_Store
