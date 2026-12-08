@@ -25,4 +25,5 @@ const hubSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-module.exports = mongoose.model('Hub', hubSchema);
+// Collection name is exactly "Hub", as the exam paper requires.
+module.exports = mongoose.model('Hub', hubSchema, 'Hub');

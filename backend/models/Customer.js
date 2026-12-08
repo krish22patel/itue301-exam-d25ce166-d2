@@ -37,4 +37,5 @@ const customerSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-module.exports = mongoose.model('Customer', customerSchema);
+// Collection name is exactly "Customer", as the exam paper requires.
+module.exports = mongoose.model('Customer', customerSchema, 'Customer');

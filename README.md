@@ -51,7 +51,7 @@ Prerequisites: Node.js 20 or newer, and MongoDB (a local server or an Atlas clus
 - **Atlas:** create a cluster, add a database user, allow your IP address, and use the connection
   string (with `/swiftparcel` as the database name) as `MONGO_URI`.
 
-The database and its collections are created automatically on first use.
+The database is created on first use. Collections are named exactly `Customer`, `Hub` and `Parcel`.
 
 ### 2. Backend
 

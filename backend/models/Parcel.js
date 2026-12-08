@@ -55,4 +55,5 @@ const parcelSchema = new mongoose.Schema(
 // Supports "my parcels, newest first" without an in-memory sort.
 parcelSchema.index({ customerId: 1, createdAt: -1 });
 
-module.exports = mongoose.model('Parcel', parcelSchema);
+// Collection name is exactly "Parcel", as the exam paper requires.
+module.exports = mongoose.model('Parcel', parcelSchema, 'Parcel');
